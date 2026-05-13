@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synapplink - Factures & CRA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      body { font-family: 'Inter', sans-serif; }
+      ::-webkit-scrollbar { width: 0px; background: transparent; }
+    </style>
+</head>
+<body class="bg-[#181514] text-white h-screen flex overflow-hidden antialiased selection:bg-[#F25F38] selection:text-white">
+    <!-- Sidebar -->
+    <aside class="w-64 h-full flex flex-col p-6 shrink-0 z-20 hidden lg:flex">
+      <!-- Logo -->
+      <div class="flex items-center gap-3 mb-10 pl-2">
+        <a href="backoffice.html">
+            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/1ce7d99b-be16-44d3-b493-8c77f5977977_320w.png" alt="SynAppLink Corporate Logo" class="w-auto object-contain h-28">
+        </a>
+      </div>
+
+      <!-- Profil Utilisateur -->
+      <div class="flex items-center gap-3 bg-[#292422] p-2.5 rounded-2xl mb-8 border border-[#35302E]/50">
+        <img src="https://storage.googleapis.com/banani-avatars/avatar/male/25-35/European/1" alt="Responsable Admin" class="w-10 h-10 rounded-full object-cover shrink-0">
+        <div class="flex-1 min-w-0">
+          <div class="text-base font-medium truncate">Ilyas Lamb</div>
+          <div class="text-sm text-[#A39C99] truncate">Admin Plateforme</div>
+        </div>
+        <button class="text-[#A39C99] hover:text-white transition-colors p-1">
+          <i data-lucide="more-vertical" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="flex-1 flex flex-col gap-1.5 overflow-y-auto pr-2">
+        <a href="backoffice.html" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-[#A39C99] hover:bg-[#292422]/50 hover:text-white transition-all">
+          <i data-lucide="layout-dashboard" class="w-5 h-5 shrink-0"></i>
+          <span class="text-base font-normal flex-1">Tableau de bord</span>
+        </a>
+        <a href="utilisateurs.html" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-[#A39C99] hover:bg-[#292422]/50 hover:text-white transition-all">
+          <i data-lucide="users" class="w-5 h-5 shrink-0"></i>
+          <span class="text-base font-normal flex-1">Utilisateurs</span>
+        </a>
+        <a href="espace_consultant.html" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-[#A39C99] hover:bg-[#292422]/50 hover:text-white transition-all ml-4 border-l-2 border-transparent hover:border-[#F25F38]">
+          <i data-lucide="briefcase" class="w-4 h-4 shrink-0"></i>
+          <span class="text-sm font-medium flex-1">Espace Consultant</span>
+        </a>
+        <a href="espace_client.html" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-[#A39C99] hover:bg-[#292422]/50 hover:text-white transition-all ml-4 border-l-2 border-transparent hover:border-[#3B82F6]">
+          <i data-lucide="building-2" class="w-4 h-4 shrink-0"></i>
+          <span class="text-sm font-medium flex-1">Espace Client</span>
+        </a>
+        <a href="validations.html" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-[#A39C99] hover:bg-[#292422]/50 hover:text-white transition-all mt-2">
+          <i data-lucide="user-check" class="w-5 h-5 shrink-0"></i>
+          <span class="text-base font-normal flex-1">Validations</span>
+        </a>
+        <a href="moderation.html" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-[#A39C99] hover:bg-[#292422]/50 hover:text-white transition-all">
+          <i data-lucide="shield-alert" class="w-5 h-5 shrink-0"></i>
+          <span class="text-base font-normal flex-1">Modération</span>
+        </a>
+        <a href="domaines.html" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-[#A39C99] hover:bg-[#292422]/50 hover:text-white transition-all">
+          <i data-lucide="tags" class="w-5 h-5 shrink-0"></i>
+          <span class="text-base font-normal flex-1">Domaines d'expertise</span>
+        </a>
+        <a href="quizz.html" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-[#A39C99] hover:bg-[#292422]/50 hover:text-white transition-all">
+          <i data-lucide="file-question" class="w-5 h-5 shrink-0"></i>
+          <span class="text-base font-normal flex-1">Quizz</span>
+        </a>
+        <a href="campagnes.html" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-[#A39C99] hover:bg-[#292422]/50 hover:text-white transition-all">
+          <i data-lucide="send" class="w-5 h-5 shrink-0"></i>
+          <span class="text-base font-normal flex-1">Campagnes</span>
+        </a>
+        <a href="factures.html" class="flex items-center gap-3 px-3.5 py-3 rounded-xl bg-[#292422] text-white transition-all relative">
+          <div class="absolute left-0 top-0 bottom-0 w-1 bg-[#10B981] rounded-l-xl"></div>
+          <i data-lucide="file-spreadsheet" class="w-5 h-5 text-[#10B981] shrink-0"></i>
+          <span class="text-base font-medium flex-1">Factures & CRA</span>
+        </a>
+        <a href="parametres.html" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-[#A39C99] hover:bg-[#292422]/50 hover:text-white transition-all">
+          <i data-lucide="settings" class="w-5 h-5 shrink-0"></i>
+          <span class="text-base font-normal flex-1">Paramètres</span>
+        </a>
+      </nav>
+      <!-- Déconnexion -->
+      <a href="index.html" class="mt-6 flex items-center gap-3 text-[#A39C99] hover:text-white transition-colors pl-3 py-2 cursor-pointer">
+        <i data-lucide="log-out" class="w-5 h-5"></i>
+        <span class="text-base font-normal">Déconnexion</span>
+      </a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 bg-[#1E1B1A] lg:rounded-l-[2rem] border-l border-[#35302E] flex flex-col h-full shadow-[-20px_0_40px_-10px_rgba(0,0,0,0.5)] relative">
+      <div class="flex-1 overflow-y-auto px-6 lg:px-10 py-10">
+        <!-- Header -->
+        <header class="flex flex-col lg:flex-row justify-between lg:items-end gap-6 mb-10">
+          <div>
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-10 h-10 rounded-xl bg-[#10B981]/10 flex items-center justify-center text-[#10B981]">
+                    <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
+                </div>
+                <h1 class="text-3xl font-semibold tracking-tight">Validation CRA & Facturation</h1>
+            </div>
+            <p class="text-[#A39C99] text-base">Validez les temps des consultants (CRA), gérez les types d'activité et préparez les factures client.</p>
+          </div>
+          <div class="flex items-center gap-3">
+              <button class="bg-[#292422] border border-[#35302E] hover:bg-[#35302E] text-white px-4 py-2.5 rounded-xl font-medium transition-colors flex items-center gap-2">
+                  <i data-lucide="download" class="w-5 h-5 text-[#A39C99]"></i> Export Comptable
+              </button>
+              <button class="bg-[#10B981] hover:bg-[#059669] text-white px-5 py-2.5 rounded-xl font-medium transition-colors flex items-center gap-2 shadow-lg shadow-[#10B981]/20">
+                  <i data-lucide="send" class="w-5 h-5"></i> Relancer les Managers
+              </button>
+          </div>
+        </header>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-[#292422] p-5 rounded-2xl border border-[#35302E]">
+                <div class="text-sm text-[#A39C99] mb-1">CRA en attente client</div>
+                <div class="text-2xl font-bold text-[#F59E0B]">42</div>
+            </div>
+            <div class="bg-[#292422] p-5 rounded-2xl border border-[#35302E]">
+                <div class="text-sm text-[#A39C99] mb-1">CRA Validés (Prêts à facturer)</div>
+                <div class="text-2xl font-bold text-[#10B981]">128</div>
+            </div>
+            <div class="bg-[#292422] p-5 rounded-2xl border border-[#35302E]">
+                <div class="text-sm text-[#A39C99] mb-1">Jours travaillés (Total mois)</div>
+                <div class="text-2xl font-bold text-white">2 450 J</div>
+            </div>
+            <div class="bg-[#292422] p-5 rounded-2xl border border-[#35302E]">
+                <div class="text-sm text-[#A39C99] mb-1">CA Facturable Estimé</div>
+                <div class="text-2xl font-bold text-white">1.8M €</div>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="flex flex-col md:flex-row justify-between items-center gap-4 mb-6">
+            <div class="flex flex-wrap gap-2 w-full md:w-auto">
+                <button class="px-4 py-2 bg-[#292422] border border-[#10B981] text-white rounded-xl text-sm font-medium">Octobre 2024</button>
+                <button class="px-4 py-2 border border-[#35302E] text-[#A39C99] hover:text-white rounded-xl text-sm font-medium transition-colors">Septembre 2024</button>
+            </div>
+            <div class="flex gap-4 w-full md:w-auto">
+                <div class="relative flex-1 md:w-64">
+                    <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#A39C99]"></i>
+                    <input type="text" placeholder="Rechercher consultant..." class="w-full bg-[#1E1B1A] border border-[#35302E] rounded-xl pl-9 pr-4 py-2 text-sm text-white focus:outline-none focus:border-[#10B981] transition-colors">
+                </div>
+                <select class="bg-[#1E1B1A] border border-[#35302E] rounded-xl px-4 py-2 text-sm text-[#A39C99] focus:outline-none focus:border-[#10B981] appearance-none pr-8">
+                    <option>Tous les statuts</option>
+                    <option>CRA En attente</option>
+                    <option>Validé Client</option>
+                    <option>Facturé</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div class="bg-[#292422] rounded-2xl border border-[#35302E] overflow-hidden">
+            <table class="w-full text-left">
+                <thead>
+                    <tr class="border-b border-[#35302E]">
+                        <th class="p-4 text-xs font-medium text-[#A39C99] uppercase tracking-wider">Mois</th>
+                        <th class="p-4 text-xs font-medium text-[#A39C99] uppercase tracking-wider">Consultant / Client</th>
+                        <th class="p-4 text-xs font-medium text-[#A39C99] uppercase tracking-wider">Activité</th>
+                        <th class="p-4 text-xs font-medium text-[#A39C99] uppercase tracking-wider">Jours (CRA)</th>
+                        <th class="p-4 text-xs font-medium text-[#A39C99] uppercase tracking-wider">Statut CRA</th>
+                        <th class="p-4 text-xs font-medium text-[#A39C99] uppercase tracking-wider text-right">Documents</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-[#35302E]">
+                    
+                    <!-- Row 1 -->
+                    <tr class="hover:bg-[#1E1B1A] transition-colors font-medium text-sm group">
+                        <td class="p-4 text-[#A39C99]">Oct 2024</td>
+                        <td class="p-4">
+                            <div class="flex items-center gap-3">
+                                <img src="https://storage.googleapis.com/banani-avatars/avatar/female/25-35/Asian/1" alt="Avatar" class="w-8 h-8 rounded-full border border-[#35302E]">
+                                <div>
+                                    <div class="text-white group-hover:text-[#10B981] transition-colors cursor-pointer">Sarah Chen</div>
+                                    <div class="text-xs text-[#A39C99]">Data Scientist @ TechNova Solutions</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="p-4">
+                            <span class="bg-[#35302E] text-[#A39C99] px-2 py-1 rounded text-xs">Régie (TJM)</span>
+                        </td>
+                        <td class="p-4">
+                            <div class="flex items-center gap-2">
+                                <span class="text-white text-base">21</span>
+                                <span class="text-xs text-[#A39C99]">/ 21 j. ouvrés</span>
+                            </div>
+                        </td>
+                        <td class="p-4">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-[#10B981]"></span>
+                                <span class="text-[#10B981]">Validé par le client</span>
+                            </div>
+                        </td>
+                        <td class="p-4 text-right">
+                           <div class="flex justify-end gap-2">
+                                <button class="p-2 border border-[#35302E] rounded-lg text-white hover:text-[#10B981] hover:border-[#10B981] transition-colors" title="Télécharger le CRA (PDF)">
+                                    <i data-lucide="download" class="w-4 h-4"></i>
+                                </button>
+                                <button class="p-2 bg-[#10B981] text-white rounded-lg hover:bg-[#059669] transition-colors shadow shadow-[#10B981]/20 focus:outline-none focus:ring-2 focus:ring-[#10B981] focus:ring-offset-2 focus:ring-offset-[#292422]" title="Générer Facture">
+                                    Facturer
+                                </button>
+                           </div>
+                        </td>
+                    </tr>
+
+                    <!-- Row 2 -->
+                    <tr class="hover:bg-[#1E1B1A] transition-colors font-medium text-sm group">
+                        <td class="p-4 text-[#A39C99]">Oct 2024</td>
+                        <td class="p-4">
+                            <div class="flex items-center gap-3">
+                                <img src="https://storage.googleapis.com/banani-avatars/avatar/male/35-45/European/2" alt="Avatar" class="w-8 h-8 rounded-full border border-[#35302E]">
+                                <div>
+                                    <div class="text-white group-hover:text-[#10B981] transition-colors cursor-pointer">Marc Dubois</div>
+                                    <div class="text-xs text-[#A39C99]">DevOps @ Global Industries</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="p-4">
+                            <span class="bg-[#35302E] text-[#A39C99] px-2 py-1 rounded text-xs">Forfait Mensuel</span>
+                        </td>
+                        <td class="p-4">
+                            <div class="flex items-center gap-2">
+                                <span class="text-white text-base">18.5</span>
+                                <span class="text-xs text-[#A39C99]">/ 21 j. ouvrés</span>
+                            </div>
+                        </td>
+                        <td class="p-4">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-[#F59E0B]"></span>
+                                <span class="text-[#F59E0B]">En attente client</span>
+                            </div>
+                            <div class="text-[10px] text-[#A39C99] mt-0.5">Relancé hier</div>
+                        </td>
+                        <td class="p-4 text-right">
+                           <div class="flex justify-end gap-2">
+                                <button class="p-2 border border-[#35302E] rounded-lg text-white hover:text-[#10B981] hover:border-[#10B981] transition-colors" title="Voir le détail du CRA renseigné">
+                                    <i data-lucide="eye" class="w-4 h-4"></i>
+                                </button>
+                                <button class="p-2 bg-[#292422] text-[#A39C99] border border-[#35302E] rounded-lg opacity-50 cursor-not-allowed" title="Validation Client Requise">
+                                    Facturer
+                                </button>
+                           </div>
+                        </td>
+                    </tr>
+
+                    <!-- Row 3 -->
+                    <tr class="hover:bg-[#1E1B1A] transition-colors font-medium text-sm group">
+                        <td class="p-4 text-[#A39C99]">Sep 2024</td>
+                        <td class="p-4">
+                            <div class="flex items-center gap-3">
+                                <img src="https://storage.googleapis.com/banani-avatars/avatar/female/45-55/Black/1" alt="Avatar" class="w-8 h-8 rounded-full border border-[#35302E]">
+                                <div>
+                                    <div class="text-white group-hover:text-[#10B981] transition-colors cursor-pointer">Aisha Camara</div>
+                                    <div class="text-xs text-[#A39C99]">Coach Agile @ L'Oréal Tech Hub</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="p-4">
+                            <span class="bg-[#35302E] text-[#A39C99] px-2 py-1 rounded text-xs">Expertise ponctuelle</span>
+                        </td>
+                        <td class="p-4">
+                            <div class="flex items-center gap-2">
+                                <span class="text-white text-base">5</span>
+                                <span class="text-xs text-[#A39C99]">/ 21 j. ouvrés</span>
+                            </div>
+                        </td>
+                        <td class="p-4">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-[#3B82F6]"></span>
+                                <span class="text-[#3B82F6]">Facturé (FAC-2410-089)</span>
+                            </div>
+                        </td>
+                        <td class="p-4 text-right">
+                           <div class="flex justify-end gap-2">
+                                <button class="p-2 border border-[#35302E] rounded-lg text-white hover:text-[#3B82F6] hover:border-[#3B82F6] transition-colors" title="Télécharger la facture">
+                                    <i data-lucide="file-text" class="w-4 h-4 text-[#3B82F6]"></i>
+                                </button>
+                           </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+      </div>
+    </main>
+
+    <script>
+      lucide.createIcons({
+          attrs: {
+              'stroke-width': 1.5
+          }
+      });
+    </script>
+</body>
+</html>

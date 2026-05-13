@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synapplink - Gestion des Managers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      body { font-family: 'Inter', sans-serif; }
+      ::-webkit-scrollbar { width: 0px; background: transparent; }
+    </style>
+</head>
+<body class="bg-[#181514] text-white h-screen flex overflow-hidden antialiased selection:bg-[#F25F38] selection:text-white">
+    <!-- Sidebar -->
+    <aside class="w-64 h-full flex flex-col p-6 shrink-0 z-20 hidden lg:flex">
+      <!-- Logo -->
+      <div class="flex items-center gap-3 mb-10 pl-2">
+        <a href="backoffice.html">
+            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/1ce7d99b-be16-44d3-b493-8c77f5977977_320w.png" alt="SynAppLink Corporate Logo" class="w-auto object-contain h-28">
+        </a>
+      </div>
+
+      <!-- Profil Utilisateur -->
+      <div class="flex items-center gap-3 bg-[#292422] p-2.5 rounded-2xl mb-8 border border-[#35302E]/50">
+        <img src="https://storage.googleapis.com/banani-avatars/avatar/male/25-35/European/1" alt="Responsable Admin" class="w-10 h-10 rounded-full object-cover shrink-0">
+        <div class="flex-1 min-w-0">
+          <div class="text-base font-medium truncate">Ilyas Lamb</div>
+          <div class="text-sm text-[#A39C99] truncate">Admin Plateforme</div>
+        </div>
+        <button class="text-[#A39C99] hover:text-white transition-colors p-1">
+          <i data-lucide="more-vertical" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="flex-1 flex flex-col gap-1.5 overflow-y-auto pr-2">
+        <a href="backoffice.html" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-[#A39C99] hover:bg-[#292422]/50 hover:text-white transition-all">
+          <i data-lucide="layout-dashboard" class="w-5 h-5 shrink-0"></i>
+          <span class="text-base font-normal flex-1">Tableau de bord</span>
+        </a>
+        <a href="utilisateurs.html" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-[#A39C99] hover:bg-[#292422]/50 hover:text-white transition-all">
+          <i data-lucide="users" class="w-5 h-5 shrink-0"></i>
+          <span class="text-base font-normal flex-1">Utilisateurs</span>
+        </a>
+        <a href="espace_consultant.html" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-[#A39C99] hover:bg-[#292422]/50 hover:text-white transition-all">
+          <i data-lucide="briefcase" class="w-4 h-4 shrink-0"></i>
+          <span class="text-base font-normal flex-1">Espace Consultant</span>
+        </a>
+        <a href="espace_client.html" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-[#A39C99] hover:bg-[#292422]/50 hover:text-white transition-all">
+          <i data-lucide="building-2" class="w-4 h-4 shrink-0"></i>
+          <span class="text-base font-normal flex-1">Espace Client</span>
+        </a>
+        <a href="validations.html" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-[#A39C99] hover:bg-[#292422]/50 hover:text-white transition-all mt-2">
+          <i data-lucide="user-check" class="w-5 h-5 shrink-0"></i>
+          <span class="text-base font-normal flex-1">Validations</span>
+        </a>
+        <a href="moderation.html" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-[#A39C99] hover:bg-[#292422]/50 hover:text-white transition-all">
+          <i data-lucide="shield-alert" class="w-5 h-5 shrink-0"></i>
+          <span class="text-base font-normal flex-1">Modération</span>
+        </a>
+        <a href="domaines.html" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-[#A39C99] hover:bg-[#292422]/50 hover:text-white transition-all">
+          <i data-lucide="tags" class="w-5 h-5 shrink-0"></i>
+          <span class="text-base font-normal flex-1">Domaines d'expertise</span>
+        </a>
+        <a href="quizz.html" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-[#A39C99] hover:bg-[#292422]/50 hover:text-white transition-all">
+          <i data-lucide="file-question" class="w-5 h-5 shrink-0"></i>
+          <span class="text-base font-normal flex-1">Quizz</span>
+        </a>
+        <a href="campagnes.html" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-[#A39C99] hover:bg-[#292422]/50 hover:text-white transition-all">
+          <i data-lucide="send" class="w-5 h-5 shrink-0"></i>
+          <span class="text-base font-normal flex-1">Campagnes</span>
+        </a>
+        <!-- Active context: Managers -->
+        <a href="managers.html" class="flex items-center gap-3 px-3.5 py-3 rounded-xl bg-[#292422] text-white transition-all relative">
+          <div class="absolute left-0 top-0 bottom-0 w-1 bg-[#8B5CF6] rounded-l-xl"></div>
+          <i data-lucide="contact" class="w-5 h-5 text-[#8B5CF6] shrink-0"></i>
+          <span class="text-base font-medium flex-1">Managers</span>
+        </a>
+        <a href="factures.html" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-[#A39C99] hover:bg-[#292422]/50 hover:text-white transition-all">
+          <i data-lucide="file-spreadsheet" class="w-5 h-5 shrink-0"></i>
+          <span class="text-base font-normal flex-1">Factures</span>
+        </a>
+        <a href="parametres.html" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-[#A39C99] hover:bg-[#292422]/50 hover:text-white transition-all">
+          <i data-lucide="settings" class="w-5 h-5 shrink-0"></i>
+          <span class="text-base font-normal flex-1">Paramètres</span>
+        </a>
+      </nav>
+      <!-- Déconnexion -->
+      <a href="index.html" class="mt-6 flex items-center gap-3 text-[#A39C99] hover:text-white transition-colors pl-3 py-2 cursor-pointer">
+        <i data-lucide="log-out" class="w-5 h-5"></i>
+        <span class="text-base font-normal">Déconnexion</span>
+      </a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 bg-[#1E1B1A] lg:rounded-l-[2rem] border-l border-[#35302E] flex flex-col h-full shadow-[-20px_0_40px_-10px_rgba(0,0,0,0.5)] relative">
+      <div class="flex-1 overflow-y-auto px-6 lg:px-10 py-10">
+        <!-- Header -->
+        <header class="flex flex-col lg:flex-row justify-between lg:items-end gap-6 mb-10">
+          <div>
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-10 h-10 rounded-xl bg-[#8B5CF6]/10 flex items-center justify-center text-[#8B5CF6]">
+                    <i data-lucide="contact" class="w-5 h-5"></i>
+                </div>
+                <h1 class="text-3xl font-semibold tracking-tight">Gestion des Managers</h1>
+            </div>
+            <p class="text-[#A39C99] text-base">Créez et assignez des managers (internes ou côté client) pour valider les CRA et piloter les missions.</p>
+          </div>
+          <div class="flex items-center gap-3">
+              <button class="bg-[#292422] border border-[#35302E] hover:bg-[#35302E] text-white px-4 py-2.5 rounded-xl font-medium transition-colors flex items-center gap-2">
+                  <i data-lucide="settings-2" class="w-5 h-5 text-[#A39C99]"></i> Règles & Alertes
+              </button>
+              <button class="bg-[#8B5CF6] hover:bg-[#7C3AED] text-white px-5 py-2.5 rounded-xl font-medium transition-colors flex items-center gap-2 shadow-lg shadow-[#8B5CF6]/20">
+                  <i data-lucide="plus" class="w-5 h-5"></i> Nouveau Manager
+              </button>
+          </div>
+        </header>
+
+        <!-- Configuration des Alertes (Notification sur les 20 jours) -->
+        <div class="bg-[#181514] border border-[#35302E] rounded-2xl p-6 mb-10">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-[#10B981]/10 flex items-center justify-center shrink-0">
+                        <i data-lucide="bell-ring" class="w-6 h-6 text-[#10B981]"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-medium text-white">Paramétrage des Notifications CRA</h3>
+                        <p class="text-sm text-[#A39C99] mt-1">Envoyer automatiquement une alerte email à tous les managers le 20 du mois pour rappeler la validation des jours travaillés.</p>
+                    </div>
+                </div>
+                <!-- Toggle Switch -->
+                <div class="flex items-center gap-3 shrink-0">
+                    <span class="text-sm font-medium text-white">Activé</span>
+                    <button class="w-14 h-7 bg-[#10B981] rounded-full relative transition-colors focus:outline-none">
+                        <div class="w-5 h-5 bg-white rounded-full absolute top-1 flex items-center justify-center transition-all right-1 shadow-sm">
+                            <i data-lucide="check" class="w-3 h-3 text-[#10B981]"></i>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="flex flex-col md:flex-row justify-between items-center gap-4 mb-6">
+            <div class="relative flex-1 md:w-96 w-full">
+                <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#A39C99]"></i>
+                <input type="text" placeholder="Rechercher par nom, entreprise..." class="w-full bg-[#1E1B1A] border border-[#35302E] rounded-xl pl-9 pr-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#8B5CF6] transition-colors">
+            </div>
+            <div class="flex gap-4 w-full md:w-auto">
+                <select class="bg-[#1E1B1A] border border-[#35302E] rounded-xl px-4 py-2.5 text-sm text-[#A39C99] focus:outline-none focus:border-[#8B5CF6] appearance-none pr-8">
+                    <option>Tous les types</option>
+                    <option>Manager Client</option>
+                    <option>Manager Synapplink</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div class="bg-[#292422] rounded-2xl border border-[#35302E] overflow-hidden">
+            <table class="w-full text-left">
+                <thead>
+                    <tr class="border-b border-[#35302E]">
+                        <th class="p-4 text-xs font-medium text-[#A39C99] uppercase tracking-wider">Manager</th>
+                        <th class="p-4 text-xs font-medium text-[#A39C99] uppercase tracking-wider">Entreprise / Type</th>
+                        <th class="p-4 text-xs font-medium text-[#A39C99] uppercase tracking-wider">Consultants Assignés</th>
+                        <th class="p-4 text-xs font-medium text-[#A39C99] uppercase tracking-wider">Validation (Mois En Cours)</th>
+                        <th class="p-4 text-xs font-medium text-[#A39C99] uppercase tracking-wider text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-[#35302E]">
+                    
+                    <!-- Row 1 -->
+                    <tr class="hover:bg-[#1E1B1A] transition-colors group text-sm">
+                        <td class="p-4">
+                            <div class="flex items-center gap-3">
+                                <img src="https://storage.googleapis.com/banani-avatars/avatar/female/45-55/European/2" alt="Avatar" class="w-10 h-10 rounded-full border border-[#35302E] object-cover">
+                                <div>
+                                    <div class="text-white font-medium group-hover:text-[#8B5CF6] transition-colors cursor-pointer">Sophie Bernard</div>
+                                    <div class="text-xs text-[#A39C99]">sophie.b@technova.com</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="p-4">
+                            <div class="text-white">TechNova Solutions</div>
+                            <span class="inline-block mt-1 bg-[#3B82F6]/10 text-[#3B82F6] border border-[#3B82F6]/20 px-2 py-0.5 rounded text-[10px] uppercase tracking-wider font-semibold">Manager Client</span>
+                        </td>
+                        <td class="p-4">
+                            <div class="flex items-center gap-3">
+                                <div class="flex -space-x-2">
+                                    <img src="https://storage.googleapis.com/banani-avatars/avatar/male/25-35/Asian/1" alt="Consultant" class="w-7 h-7 rounded-full border-2 border-[#292422]" title="Sarah Chen">
+                                    <img src="https://storage.googleapis.com/banani-avatars/avatar/male/35-45/African/1" alt="Consultant" class="w-7 h-7 rounded-full border-2 border-[#292422]" title="Ousmane Diop">
+                                </div>
+                                <span class="text-xs text-[#A39C99]">2 Consultants</span>
+                            </div>
+                        </td>
+                        <td class="p-4">
+                            <div class="w-full bg-[#181514] rounded-full h-2 mb-1">
+                                <div class="bg-[#10B981] h-2 rounded-full" style="width: 100%"></div>
+                            </div>
+                            <div class="text-[11px] text-[#A39C99] flex justify-between">
+                                <span>100% Validé</span>
+                                <span>2/2</span>
+                            </div>
+                        </td>
+                        <td class="p-4 text-right">
+                           <div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                                <button class="p-2 border border-[#35302E] rounded-lg text-[#A39C99] hover:text-[#8B5CF6] hover:border-[#8B5CF6] transition-colors" title="Associer à un consultant">
+                                    <i data-lucide="link" class="w-4 h-4"></i>
+                                </button>
+                                <button class="p-2 border border-[#35302E] rounded-lg text-[#A39C99] hover:text-white transition-colors" title="Éditer">
+                                    <i data-lucide="edit-3" class="w-4 h-4"></i>
+                                </button>
+                           </div>
+                        </td>
+                    </tr>
+
+                    <!-- Row 2 -->
+                    <tr class="hover:bg-[#1E1B1A] transition-colors group text-sm">
+                        <td class="p-4">
+                            <div class="flex items-center gap-3">
+                                <img src="https://storage.googleapis.com/banani-avatars/avatar/male/45-55/European/3" alt="Avatar" class="w-10 h-10 rounded-full border border-[#35302E] object-cover">
+                                <div>
+                                    <div class="text-white font-medium group-hover:text-[#8B5CF6] transition-colors cursor-pointer">Marc Dupont</div>
+                                    <div class="text-xs text-[#A39C99]">marc.d@globalindustries.fr</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="p-4">
+                            <div class="text-white">Global Industries</div>
+                            <span class="inline-block mt-1 bg-[#3B82F6]/10 text-[#3B82F6] border border-[#3B82F6]/20 px-2 py-0.5 rounded text-[10px] uppercase tracking-wider font-semibold">Manager Client</span>
+                        </td>
+                        <td class="p-4">
+                            <div class="flex items-center gap-3">
+                                <div class="flex -space-x-2">
+                                    <img src="https://storage.googleapis.com/banani-avatars/avatar/female/25-35/European/2" alt="Consultant" class="w-7 h-7 rounded-full border-2 border-[#292422]" title="Consultant A">
+                                </div>
+                                <span class="text-xs text-[#A39C99]">1 Consultant</span>
+                            </div>
+                        </td>
+                        <td class="p-4">
+                            <div class="w-full bg-[#181514] rounded-full h-2 mb-1">
+                                <div class="bg-[#F59E0B] h-2 rounded-full" style="width: 0%"></div>
+                            </div>
+                            <div class="text-[11px] text-[#F59E0B] flex justify-between">
+                                <span>En attente</span>
+                                <span>0/1</span>
+                            </div>
+                        </td>
+                        <td class="p-4 text-right">
+                           <div class="flex justify-end gap-2">
+                                <button class="p-2 border border-[#35302E] bg-[#1E1B1A] rounded-lg text-[#F59E0B] hover:bg-[#F59E0B] hover:text-white transition-colors flex items-center gap-1 text-xs font-medium" title="Envoyer Relance">
+                                    <i data-lucide="bell" class="w-3.5 h-3.5"></i> Relancer
+                                </button>
+                                <button class="p-2 border border-[#35302E] rounded-lg text-[#A39C99] hover:text-[#8B5CF6] hover:border-[#8B5CF6] transition-colors opacity-0 group-hover:opacity-100" title="Associer">
+                                    <i data-lucide="link" class="w-4 h-4"></i>
+                                </button>
+                           </div>
+                        </td>
+                    </tr>
+
+                    <!-- Row 3 -->
+                    <tr class="hover:bg-[#1E1B1A] transition-colors group text-sm">
+                        <td class="p-4">
+                            <div class="flex items-center gap-3">
+                                <img src="https://storage.googleapis.com/banani-avatars/avatar/male/25-35/MiddleEastern/1" alt="Avatar" class="w-10 h-10 rounded-full border border-[#35302E] object-cover">
+                                <div>
+                                    <div class="text-white font-medium group-hover:text-[#8B5CF6] transition-colors cursor-pointer">Yanis Amari</div>
+                                    <div class="text-xs text-[#A39C99]">yanis@synapplink.com</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="p-4">
+                            <div class="text-white">Synapplink Internes</div>
+                            <span class="inline-block mt-1 bg-[#10B981]/10 text-[#10B981] border border-[#10B981]/20 px-2 py-0.5 rounded text-[10px] uppercase tracking-wider font-semibold">Manager Interne</span>
+                        </td>
+                        <td class="p-4">
+                            <div class="flex items-center gap-3">
+                                <div class="flex -space-x-2">
+                                    <img src="https://storage.googleapis.com/banani-avatars/avatar/female/25-35/European/3" alt="Consultant" class="w-7 h-7 rounded-full border-2 border-[#292422]">
+                                    <img src="https://storage.googleapis.com/banani-avatars/avatar/male/55-65/European/1" alt="Consultant" class="w-7 h-7 rounded-full border-2 border-[#292422]">
+                                    <img src="https://storage.googleapis.com/banani-avatars/avatar/female/35-45/Asian/1" alt="Consultant" class="w-7 h-7 rounded-full border-2 border-[#292422]">
+                                </div>
+                                <span class="text-xs text-[#A39C99]">3 Consultants</span>
+                            </div>
+                        </td>
+                        <td class="p-4">
+                            <div class="w-full bg-[#181514] rounded-full h-2 mb-1">
+                                <div class="bg-[#10B981] h-2 rounded-full" style="width: 66%"></div>
+                            </div>
+                            <div class="text-[11px] text-[#A39C99] flex justify-between">
+                                <span>Partiellement validé</span>
+                                <span>2/3</span>
+                            </div>
+                        </td>
+                        <td class="p-4 text-right">
+                           <div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                                <button class="p-2 border border-[#35302E] rounded-lg text-[#A39C99] hover:text-[#8B5CF6] hover:border-[#8B5CF6] transition-colors" title="Associer à un consultant">
+                                    <i data-lucide="link" class="w-4 h-4"></i>
+                                </button>
+                                <button class="p-2 border border-[#35302E] rounded-lg text-[#A39C99] hover:text-white transition-colors" title="Éditer">
+                                    <i data-lucide="edit-3" class="w-4 h-4"></i>
+                                </button>
+                           </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+      </div>
+    </main>
+
+    <script>
+      lucide.createIcons({
+          attrs: {
+              'stroke-width': 1.5
+          }
+      });
+    </script>
+</body>
+</html>

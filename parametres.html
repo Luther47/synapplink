@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synapplink - Paramètres</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      body { font-family: 'Inter', sans-serif; }
+      ::-webkit-scrollbar { width: 0px; background: transparent; }
+      .input-field { @apply bg-[#1E1B1A] border-[#35302E] text-white rounded-xl focus:border-[#F25F38] focus:ring-1 focus:ring-[#F25F38] outline-none transition-all px-4 py-2.5 w-full border; }
+    </style>
+</head>
+<body class="bg-[#181514] text-white h-screen flex overflow-hidden antialiased selection:bg-[#F25F38] selection:text-white">
+    <!-- Sidebar -->
+    <aside class="w-64 h-full flex flex-col p-6 shrink-0 z-20 hidden lg:flex">
+      <!-- Logo -->
+      <div class="flex items-center gap-3 mb-10 pl-2">
+        <a href="backoffice.html">
+            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/1ce7d99b-be16-44d3-b493-8c77f5977977_320w.png" alt="SynAppLink Corporate Logo" class="w-auto object-contain h-28">
+        </a>
+      </div>
+
+      <!-- Profil Utilisateur -->
+      <div class="flex items-center gap-3 bg-[#292422] p-2.5 rounded-2xl mb-8 border border-[#35302E]/50">
+        <img src="https://storage.googleapis.com/banani-avatars/avatar/male/25-35/European/1" alt="Responsable RH" class="w-10 h-10 rounded-full object-cover shrink-0">
+        <div class="flex-1 min-w-0">
+          <div class="text-base font-medium truncate">Ilyas Lamb</div>
+          <div class="text-sm text-[#A39C99] truncate">Responsable RH</div>
+        </div>
+        <button class="text-[#A39C99] hover:text-white transition-colors p-1">
+          <i data-lucide="more-vertical" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="flex-1 flex flex-col gap-1.5 overflow-y-auto pr-2">
+        <a href="backoffice.html" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-[#A39C99] hover:bg-[#292422]/50 hover:text-white transition-all">
+          <i data-lucide="layout-dashboard" class="w-5 h-5 shrink-0"></i>
+          <span class="text-base font-normal flex-1">Tableau de bord</span>
+        </a>
+        <a href="utilisateurs.html" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-[#A39C99] hover:bg-[#292422]/50 hover:text-white transition-all">
+          <i data-lucide="users" class="w-5 h-5 shrink-0"></i>
+          <span class="text-base font-normal flex-1">Utilisateurs</span>
+        </a>
+        <a href="validations.html" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-[#A39C99] hover:bg-[#292422]/50 hover:text-white transition-all">
+          <i data-lucide="user-check" class="w-5 h-5 shrink-0"></i>
+          <span class="text-base font-normal flex-1">Validations</span>
+          <span class="bg-[#F25F38] text-white text-xs font-medium px-2 py-0.5 rounded-full">
+            18
+          </span>
+        </a>
+        <a href="moderation.html" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-[#A39C99] hover:bg-[#292422]/50 hover:text-white transition-all">
+          <i data-lucide="shield-alert" class="w-5 h-5 shrink-0"></i>
+          <span class="text-base font-normal flex-1">Modération</span>
+        </a>
+        <a href="domaines.html" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-[#A39C99] hover:bg-[#292422]/50 hover:text-white transition-all">
+          <i data-lucide="tags" class="w-5 h-5 shrink-0"></i>
+          <span class="text-base font-normal flex-1">Domaines d'expertise</span>
+        </a>
+        <a href="quizz.html" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-[#A39C99] hover:bg-[#292422]/50 hover:text-white transition-all">
+          <i data-lucide="file-question" class="w-5 h-5 shrink-0"></i>
+          <span class="text-base font-normal flex-1">Quizz</span>
+        </a>
+        <a href="campagnes.html" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-[#A39C99] hover:bg-[#292422]/50 hover:text-white transition-all">
+          <i data-lucide="send" class="w-5 h-5 shrink-0"></i>
+          <span class="text-base font-normal flex-1">Campagnes</span>
+        </a>
+        <a href="parametres.html" class="flex items-center gap-3 px-3.5 py-3 rounded-xl bg-[#292422] text-white transition-all">
+          <i data-lucide="settings" class="w-5 h-5 shrink-0"></i>
+          <span class="text-base font-normal flex-1">Paramètres</span>
+        </a>
+      </nav>
+
+      <!-- Déconnexion -->
+      <a href="index.html" class="mt-6 flex items-center gap-3 text-[#A39C99] hover:text-white transition-colors pl-3 py-2 cursor-pointer">
+        <i data-lucide="log-out" class="w-5 h-5"></i>
+        <span class="text-base font-normal">Déconnexion</span>
+      </a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 bg-[#1E1B1A] lg:rounded-l-[2rem] border-l border-[#35302E] flex flex-col h-full shadow-[-20px_0_40px_-10px_rgba(0,0,0,0.5)]">
+      <div class="flex-1 overflow-y-auto p-6 lg:p-10">
+        <!-- Header -->
+        <header class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-10">
+          <div>
+            <h1 class="text-3xl font-semibold tracking-tight mb-1">Paramètres</h1>
+            <p class="text-[#A39C99]">Gérez votre profil et personnalisez l'expérience Synapplink.</p>
+          </div>
+
+          <button class="bg-[#F25F38] text-white px-6 py-2.5 rounded-xl font-medium hover:bg-[#E2542D] transition-colors shadow-lg shadow-[#F25F38]/20">
+              Sauvegarder
+          </button>
+        </header>
+
+        <!-- Navigation Tabs Alternative -->
+        <div class="flex items-center gap-8 border-b border-[#35302E] mb-10">
+            <button class="pb-4 text-[#F25F38] border-b-2 border-[#F25F38] font-medium text-sm">Mon Profil</button>
+            <button class="pb-4 text-[#A39C99] hover:text-white transition-colors font-medium text-sm">Sécurité</button>
+            <button class="pb-4 text-[#A39C99] hover:text-white transition-colors font-medium text-sm">Notifications</button>
+            <button class="pb-4 text-[#A39C99] hover:text-white transition-colors font-medium text-sm">Équipe</button>
+            <button class="pb-4 text-[#A39C99] hover:text-white transition-colors font-medium text-sm">Intégrations</button>
+        </div>
+
+        <div class="max-w-4xl space-y-12">
+            <!-- Profile Section -->
+            <section>
+                <h2 class="text-xl font-bold mb-6">Informations Publiques</h2>
+                <div class="bg-[#292422] rounded-3xl border border-[#35302E] p-8">
+                    <div class="flex items-center gap-8 mb-10">
+                        <div class="relative group">
+                            <img src="https://storage.googleapis.com/banani-avatars/avatar/male/25-35/European/1" alt="Profile" class="w-24 h-24 rounded-full object-cover border-4 border-[#1E1B1A]">
+                            <button class="absolute bottom-0 right-0 p-2 bg-[#F25F38] rounded-full text-white shadow-lg transform translate-x-1/4 translate-y-1/4 group-hover:scale-110 transition-transform">
+                                <i data-lucide="camera" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg mb-1">Votre Photo de Profil</h3>
+                            <p class="text-sm text-[#A39C99]">JPG ou PNG. Max 800K.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium text-[#A39C99]">Prénom</label>
+                            <input type="text" value="Ilyas" class="bg-[#1E1B1A] border-[#35302E] text-white rounded-xl focus:border-[#F25F38] focus:ring-1 focus:ring-[#F25F38] outline-none transition-all px-4 py-2.5 w-full border">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium text-[#A39C99]">Nom</label>
+                            <input type="text" value="Lamb" class="bg-[#1E1B1A] border-[#35302E] text-white rounded-xl focus:border-[#F25F38] focus:ring-1 focus:ring-[#F25F38] outline-none transition-all px-4 py-2.5 w-full border">
+                        </div>
+                        <div class="space-y-2 md:col-span-2">
+                            <label class="text-sm font-medium text-[#A39C99]">Poste / Rôle</label>
+                            <input type="text" value="Responsable RH & Matching IA" class="bg-[#1E1B1A] border-[#35302E] text-white rounded-xl focus:border-[#F25F38] focus:ring-1 focus:ring-[#F25F38] outline-none transition-all px-4 py-2.5 w-full border">
+                        </div>
+                        <div class="space-y-2 md:col-span-2">
+                            <label class="text-sm font-medium text-[#A39C99]">Bio</label>
+                            <textarea rows="3" class="bg-[#1E1B1A] border-[#35302E] text-white rounded-xl focus:border-[#F25F38] focus:ring-1 focus:ring-[#F25F38] outline-none transition-all px-4 py-2.5 w-full border resize-none">Spécialiste de la mise en relation technologique, je supervise les nouvelles validations et le matching des talents.</textarea>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Notifications Section -->
+            <section>
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-xl font-bold">Préférences Système</h2>
+                    <span class="text-xs text-[#10B981] font-bold bg-[#10B981]/10 px-2 py-1 rounded-lg border border-[#10B981]/20">AUTO-SYNC ACTIVE</span>
+                </div>
+                <div class="bg-[#292422] rounded-3xl border border-[#35302E] overflow-hidden">
+                    <div class="p-6 border-b border-[#35302E] flex items-center justify-between hover:bg-[#35302E]/20 transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-[#3B82F6]/10 flex items-center justify-center">
+                                <i data-lucide="mail" class="w-5 h-5 text-[#3B82F6]"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Notifications Email</h4>
+                                <p class="text-xs text-[#A39C99]">Recevoir un récapitulatif quotidien des matchings.</p>
+                            </div>
+                        </div>
+                        <div class="w-12 h-6 bg-[#F25F38] rounded-full relative cursor-pointer shadow-inner">
+                            <div class="absolute right-1 top-1 w-4 h-4 bg-white rounded-full transition-all"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6 border-b border-[#35302E] flex items-center justify-between hover:bg-[#35302E]/20 transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-[#10B981]/10 flex items-center justify-center">
+                                <i data-lucide="shield-check" class="w-5 h-5 text-[#10B981]"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Validation automatique</h4>
+                                <p class="text-xs text-[#A39C99]">Approuver si score quizz > 90%.</p>
+                            </div>
+                        </div>
+                        <div class="w-12 h-6 bg-[#35302E] rounded-full relative cursor-pointer shadow-inner">
+                            <div class="absolute left-1 top-1 w-4 h-4 bg-[#A39C99] rounded-full transition-all"></div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 flex items-center justify-between hover:bg-[#35302E]/20 transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-[#EF4444]/10 flex items-center justify-center">
+                                <i data-lucide="alert-triangle" class="w-5 h-5 text-[#EF4444]"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Mode Maintenance</h4>
+                                <p class="text-xs text-[#A39C99]">Désactiver l'accès public au backoffice.</p>
+                            </div>
+                        </div>
+                        <div class="w-12 h-6 bg-[#35302E] rounded-full relative cursor-pointer shadow-inner">
+                            <div class="absolute left-1 top-1 w-4 h-4 bg-[#A39C99] rounded-full transition-all"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Danger Zone -->
+            <section>
+                <div class="bg-[#EF4444]/5 rounded-3xl border border-[#EF4444]/20 p-8">
+                    <h2 class="text-xl font-bold text-[#EF4444] mb-2 font-black">Zone de danger</h2>
+                    <p class="text-sm text-[#A39C99] mb-6">La suppression ou la modification de ces paramètres peut affecter l'intégrité de vos données.</p>
+                    <div class="flex flex-wrap items-center gap-4">
+                        <button class="bg-transparent hover:bg-[#EF4444]/10 text-[#EF4444] border border-[#EF4444]/30 px-5 py-2.5 rounded-xl text-sm font-medium transition-all">Désactiver mon compte</button>
+                        <button class="bg-transparent hover:bg-[#EF4444]/10 text-[#EF4444] border border-[#EF4444]/30 px-5 py-2.5 rounded-xl text-sm font-medium transition-all">Réinitialiser tous les domaines</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      lucide.createIcons({
+          attrs: {
+              'stroke-width': 1.5
+          }
+      });
+    </script>
+</body>
+</html>

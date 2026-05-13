@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synapplink - Pilotage des Campagnes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      body { font-family: 'Inter', sans-serif; }
+      ::-webkit-scrollbar { width: 0px; background: transparent; }
+    </style>
+</head>
+<body class="bg-[#181514] text-white h-screen flex overflow-hidden antialiased selection:bg-[#F25F38] selection:text-white">
+    <!-- Sidebar -->
+    <aside class="w-64 h-full flex flex-col p-6 shrink-0 z-20 hidden lg:flex">
+      <!-- Logo -->
+      <div class="flex items-center gap-3 mb-10 pl-2">
+        <a href="backoffice.html">
+            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/1ce7d99b-be16-44d3-b493-8c77f5977977_320w.png" alt="SynAppLink Corporate Logo" class="w-auto object-contain h-28">
+        </a>
+      </div>
+
+      <!-- Profil Utilisateur -->
+      <div class="flex items-center gap-3 bg-[#292422] p-2.5 rounded-2xl mb-8 border border-[#35302E]/50">
+        <img src="https://storage.googleapis.com/banani-avatars/avatar/male/25-35/European/1" alt="Responsable RH" class="w-10 h-10 rounded-full object-cover shrink-0">
+        <div class="flex-1 min-w-0">
+          <div class="text-base font-medium truncate">Ilyas Lamb</div>
+          <div class="text-sm text-[#A39C99] truncate">Responsable RH</div>
+        </div>
+        <button class="text-[#A39C99] hover:text-white transition-colors p-1">
+          <i data-lucide="more-vertical" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="flex-1 flex flex-col gap-1.5 overflow-y-auto pr-2">
+        <a href="backoffice.html" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-[#A39C99] hover:bg-[#292422]/50 hover:text-white transition-all">
+          <i data-lucide="layout-dashboard" class="w-5 h-5 shrink-0"></i>
+          <span class="text-base font-normal flex-1">Tableau de bord</span>
+        </a>
+        <a href="utilisateurs.html" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-[#A39C99] hover:bg-[#292422]/50 hover:text-white transition-all">
+          <i data-lucide="users" class="w-5 h-5 shrink-0"></i>
+          <span class="text-base font-normal flex-1">Utilisateurs</span>
+        </a>
+        <a href="validations.html" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-[#A39C99] hover:bg-[#292422]/50 hover:text-white transition-all">
+          <i data-lucide="user-check" class="w-5 h-5 shrink-0"></i>
+          <span class="text-base font-normal flex-1">Validations</span>
+          <span class="bg-[#F25F38] text-white text-xs font-medium px-2 py-0.5 rounded-full">
+            18
+          </span>
+        </a>
+        <a href="moderation.html" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-[#A39C99] hover:bg-[#292422]/50 hover:text-white transition-all">
+          <i data-lucide="shield-alert" class="w-5 h-5 shrink-0"></i>
+          <span class="text-base font-normal flex-1">Modération</span>
+        </a>
+        <a href="domaines.html" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-[#A39C99] hover:bg-[#292422]/50 hover:text-white transition-all">
+          <i data-lucide="tags" class="w-5 h-5 shrink-0"></i>
+          <span class="text-base font-normal flex-1">Domaines d'expertise</span>
+        </a>
+        <a href="quizz.html" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-[#A39C99] hover:bg-[#292422]/50 hover:text-white transition-all">
+          <i data-lucide="file-question" class="w-5 h-5 shrink-0"></i>
+          <span class="text-base font-normal flex-1">Quizz</span>
+        </a>
+        <a href="campagnes.html" class="flex items-center gap-3 px-3.5 py-3 rounded-xl bg-[#292422] text-white transition-all">
+          <i data-lucide="send" class="w-5 h-5 shrink-0"></i>
+          <span class="text-base font-normal flex-1">Campagnes</span>
+        </a>
+        <a href="parametres.html" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-[#A39C99] hover:bg-[#292422]/50 hover:text-white transition-all">
+          <i data-lucide="settings" class="w-5 h-5 shrink-0"></i>
+          <span class="text-base font-normal flex-1">Paramètres</span>
+        </a>
+      </nav>
+
+      <!-- Déconnexion -->
+      <a href="index.html" class="mt-6 flex items-center gap-3 text-[#A39C99] hover:text-white transition-colors pl-3 py-2 cursor-pointer">
+        <i data-lucide="log-out" class="w-5 h-5"></i>
+        <span class="text-base font-normal">Déconnexion</span>
+      </a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 bg-[#1E1B1A] lg:rounded-l-[2rem] border-l border-[#35302E] flex flex-col h-full shadow-[-20px_0_40px_-10px_rgba(0,0,0,0.5)]">
+      <div class="flex-1 overflow-y-auto p-6 lg:p-10">
+        <!-- Header -->
+        <header class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-10">
+          <div>
+            <h1 class="text-3xl font-semibold tracking-tight mb-1">Pilotage des Campagnes</h1>
+            <p class="text-[#A39C99]">Gérez vos actions d'acquisition multicanales et analysez votre ROI.</p>
+          </div>
+
+          <button class="bg-[#F25F38] text-white px-5 py-2.5 rounded-xl font-medium flex items-center gap-2 hover:bg-[#E2542D] transition-colors self-start lg:self-auto">
+              <i data-lucide="megaphone" class="w-5 h-5"></i>
+              Lancer une campagne
+          </button>
+        </header>
+
+        <!-- Stats Overview -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
+            <div class="bg-[#292422] p-6 rounded-3xl border border-[#35302E]">
+                <div class="text-sm text-[#A39C99] mb-2 uppercase tracking-wider font-semibold">Total Envoyé</div>
+                <div class="text-3xl font-bold text-white">45.2k</div>
+                <div class="text-xs text-[#10B981] mt-2 font-medium flex items-center gap-1">
+                    <i data-lucide="trending-up" class="w-3 h-3"></i> +12% vs mois dernier
+                </div>
+            </div>
+            <div class="bg-[#292422] p-6 rounded-3xl border border-[#35302E]">
+                <div class="text-sm text-[#A39C99] mb-2 uppercase tracking-wider font-semibold">Taux d'ouverture</div>
+                <div class="text-3xl font-bold text-[#F25F38]">24.8%</div>
+                <div class="text-xs text-[#10B981] mt-2 font-medium flex items-center gap-1">
+                    <i data-lucide="trending-up" class="w-3 h-3"></i> +2.1%
+                </div>
+            </div>
+            <div class="bg-[#292422] p-6 rounded-3xl border border-[#35302E]">
+                <div class="text-sm text-[#A39C99] mb-2 uppercase tracking-wider font-semibold">Taux de clic</div>
+                <div class="text-3xl font-bold text-[#3B82F6]">5.2%</div>
+                <div class="text-xs text-[#EF4444] mt-2 font-medium flex items-center gap-1">
+                    <i data-lucide="trending-down" class="w-3 h-3"></i> -0.4%
+                </div>
+            </div>
+            <div class="bg-[#292422] p-6 rounded-3xl border border-[#35302E]">
+                <div class="text-sm text-[#A39C99] mb-2 uppercase tracking-wider font-semibold">Conversions</div>
+                <div class="text-3xl font-bold text-[#10B981]">312</div>
+                <div class="text-xs text-[#10B981] mt-2 font-medium flex items-center gap-1">
+                    <i data-lucide="trending-up" class="w-3 h-3"></i> +18%
+                </div>
+            </div>
+        </div>
+
+        <!-- Active Campaigns -->
+        <h2 class="text-xl font-bold mb-6 flex items-center gap-2">
+            Campagnes actives
+            <span class="bg-[#292422] text-[#A39C99] text-xs px-2 py-0.5 rounded-lg border border-[#35302E]">03</span>
+        </h2>
+        
+        <div class="grid grid-cols-1 gap-4 mb-10">
+            <!-- Campaign Item 1 -->
+            <div class="bg-[#292422] rounded-2xl border border-[#35302E] p-6 flex flex-wrap lg:flex-nowrap items-center gap-8 hover:border-[#F25F38]/30 transition-all">
+                <div class="w-16 h-16 rounded-2xl bg-[#3B82F6]/10 flex items-center justify-center shrink-0">
+                    <i data-lucide="mail" class="w-8 h-8 text-[#3B82F6]"></i>
+                </div>
+                
+                <div class="flex-1 min-w-[200px]">
+                    <div class="flex items-center gap-3 mb-2">
+                        <h3 class="font-bold text-xl">Sourcing IA Experts - Mai 2024</h3>
+                        <span class="bg-[#10B981]/10 text-[#10B981] text-[10px] font-bold px-2 py-0.5 rounded-full border border-[#10B981]/20 uppercase">Emailing</span>
+                    </div>
+                    <p class="text-sm text-[#A39C99] flex items-center gap-2">
+                        <i data-lucide="calendar" class="w-4 h-4"></i> Lancée le 10 Mai • <span class="text-[#10B981] font-medium italic">En cours de diffusion...</span>
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-10 border-l border-[#35302E] pl-8">
+                    <div>
+                        <div class="text-[10px] text-[#A39C99] uppercase font-bold tracking-widest mb-1">Destinataires</div>
+                        <div class="text-lg font-bold">2,500</div>
+                    </div>
+                    <div>
+                        <div class="text-[10px] text-[#A39C99] uppercase font-bold tracking-widest mb-1">Ouverture</div>
+                        <div class="text-lg font-bold text-[#F25F38]">42.5%</div>
+                    </div>
+                    <div class="hidden md:block">
+                        <div class="text-[10px] text-[#A39C99] uppercase font-bold tracking-widest mb-1">ROI Est.</div>
+                        <div class="text-lg font-bold text-[#10B981]">x3.4</div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button class="bg-[#1E1B1A] hover:bg-[#35302E] px-4 py-2 rounded-xl text-sm font-medium border border-[#35302E] transition-all">Rapport</button>
+                    <button class="bg-[#1E1B1A] hover:bg-[#35302E] p-2 rounded-xl border border-[#35302E] text-[#A39C99] hover:text-white transition-all"><i data-lucide="edit-2" class="w-5 h-5"></i></button>
+                    <button class="bg-[#1E1B1A] hover:bg-[#35302E] p-2 rounded-xl border border-[#35302E] text-[#EF4444] transition-all"><i data-lucide="pause" class="w-5 h-5"></i></button>
+                </div>
+            </div>
+
+            <!-- Campaign Item 2 -->
+            <div class="bg-[#292422] rounded-2xl border border-[#35302E] p-6 flex flex-wrap lg:flex-nowrap items-center gap-8 hover:border-[#F25F38]/30 transition-all opacity-85">
+                <div class="w-16 h-16 rounded-2xl bg-[#F25F38]/10 flex items-center justify-center shrink-0">
+                    <i data-lucide="smartphone" class="w-8 h-8 text-[#F25F38]"></i>
+                </div>
+                
+                <div class="flex-1 min-w-[200px]">
+                    <div class="flex items-center gap-3 mb-2">
+                        <h3 class="font-bold text-xl">Relance Consultants Inactifs</h3>
+                        <span class="bg-[#F25F38]/10 text-[#F25F38] text-[10px] font-bold px-2 py-0.5 rounded-full border border-[#F25F38]/20 uppercase">SMS</span>
+                    </div>
+                    <p class="text-sm text-[#A39C99] flex items-center gap-2">
+                        <i data-lucide="calendar" class="w-4 h-4"></i> Lancée le 12 Mai • <span class="text-white/50 italic font-medium">Auto-pilot actif</span>
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-10 border-l border-[#35302E] pl-8">
+                    <div>
+                        <div class="text-[10px] text-[#A39C99] uppercase font-bold tracking-widest mb-1">Destinataires</div>
+                        <div class="text-lg font-bold">840</div>
+                    </div>
+                    <div>
+                        <div class="text-[10px] text-[#A39C99] uppercase font-bold tracking-widest mb-1">Taux de clic</div>
+                        <div class="text-lg font-bold text-[#F25F38]">12.8%</div>
+                    </div>
+                    <div class="hidden md:block">
+                        <div class="text-[10px] text-[#A39C99] uppercase font-bold tracking-widest mb-1">Coût par clic</div>
+                        <div class="text-lg font-bold text-white">0.12€</div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button class="bg-[#1E1B1A] hover:bg-[#35302E] px-4 py-2 rounded-xl text-sm font-medium border border-[#35302E] transition-all">Rapport</button>
+                    <button class="bg-[#1E1B1A] hover:bg-[#35302E] p-2 rounded-xl border border-[#35302E] text-[#A39C99] hover:text-white transition-all"><i data-lucide="edit-2" class="w-5 h-5"></i></button>
+                    <button class="bg-[#1E1B1A] hover:bg-[#35302E] p-2 rounded-xl border border-[#35302E] text-[#EF4444] transition-all"><i data-lucide="pause" class="w-5 h-5"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Planned/Drafts -->
+        <div class="bg-[#181514] rounded-3xl p-8 border border-[#35302E] border-dashed text-center">
+            <div class="w-16 h-16 rounded-full bg-[#292422] flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="plus" class="w-8 h-8 text-[#A39C99]"></i>
+            </div>
+            <h3 class="text-lg font-semibold mb-2">Aucune campagne planifiée</h3>
+            <p class="text-sm text-[#A39C99] max-w-sm mx-auto mb-6">Préparez votre prochaine action pour booster l'engagement ou l'acquisition de nouveaux profils.</p>
+            <button class="bg-[#35302E] hover:bg-[#3B82F6] hover:text-white text-[#A39C99] px-6 py-3 rounded-2xl text-sm font-medium transition-all flex items-center gap-2 mx-auto">
+                <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+                Planifier une diffusion
+            </button>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      lucide.createIcons({
+          attrs: {
+              'stroke-width': 1.5
+          }
+      });
+    </script>
+</body>
+</html>
